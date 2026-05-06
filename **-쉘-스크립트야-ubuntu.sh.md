@@ -1,7 +1,9 @@
-서비스 수동 시작 필요:
+# 서비스 수동 시작 필요:
+```
 sudo service nginx start
 sudo service mariadb start
 sudo service php8.3-fpm start
+```
 
 ** WSL Ubuntu에서 SSH설치, 포트포워딩:
 
