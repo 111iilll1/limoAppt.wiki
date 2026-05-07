@@ -1,0 +1,76 @@
+Installing **OpenSSH** on Ubuntu is straightforward. I’ll walk you through it step by step, including both the **server** and **client** setup.
+
+---
+
+### 1. **Update your package list**
+
+Open a terminal and run:
+
+```bash
+sudo apt update
+```
+
+This ensures your package manager has the latest info.
+
+---
+
+### 2. **Install OpenSSH Server**
+
+If you want your Ubuntu machine to **accept SSH connections**:
+
+```bash
+sudo apt install openssh-server
+```
+
+* The server will automatically start after installation.
+* You can check its status with:
+
+```bash
+sudo systemctl status ssh
+```
+
+* You should see `active (running)` if it's working correctly.
+
+---
+
+### 3. **Install OpenSSH Client**
+
+Most Ubuntu systems already have the client installed, but if you need it:
+
+```bash
+sudo apt install openssh-client
+```
+
+This allows your machine to **connect to other SSH servers**.
+
+---
+
+### 4. **Adjust Firewall (Optional but Recommended)**
+
+If you’re running `ufw` (Uncomplicated Firewall), allow SSH traffic:
+
+```bash
+sudo ufw allow ssh
+sudo ufw enable
+sudo ufw status
+```
+
+---
+
+### 5. **Connect via SSH**
+
+From another machine, you can connect like this:
+
+```bash
+ssh username@server_ip_address
+```
+
+Replace `username` with your Ubuntu username and `server_ip_address` with your machine’s IP.
+
+---
+
+✅ That’s it! You now have OpenSSH installed and ready on Ubuntu.
+
+---
+
+If you want, I can also show a **secure setup with key-based authentication and disabling password login**, which is highly recommended for servers. It only takes a few extra steps. Do you want me to include that?
