@@ -1,4 +1,4 @@
-https://nginxui.com/guide/getting-started.html
+https://nginxui.com/guide/getting-started.html <br>
 https://github.com/0xJacky/nginx-ui
 
 ![alt](https://github.com/0xJacky/nginx-ui/blob/dev/resources/screenshots/dashboard_en.png)
