@@ -59,3 +59,54 @@ sudo systemctl restart mariadb
 # 로그 확인
 sudo tail -f /var/log/nginx/error.log 
 ```
+
+# nginx stream 모듈이 설치 안 됨 Error Fix (https://chatgpt.com/s/t_69fc20d855f48191807e0184a378a996)
+```
+nginx -V
+```
+```
+sudo apt update
+sudo apt install libnginx-mod-stream
+```
+```
+sudo nginx -t
+sudo systemctl restart nginx
+```
+추가로 중요한 점
+
+stream {} 블록은 반드시 최상위(root)에 있어야 합니다.
+
+이렇게 되어야 정상:
+
+```
+events {
+}
+
+http {
+}
+
+stream {
+    server {
+        listen 25565;
+        proxy_pass 127.0.0.1:25565;
+    }
+}
+```
+
+설정 파일 빨리 확인하는 방법
+
+85번째 줄 근처 보기:
+
+```
+sudo nano /etc/nginx/nginx.conf
+```
+
+
+
+
+
+
+
+
+
+
