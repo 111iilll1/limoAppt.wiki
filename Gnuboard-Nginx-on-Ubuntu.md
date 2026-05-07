@@ -7,8 +7,8 @@ https://blog.naver.com/webhackyo/224059319408?trackingCode=rss
 ```
 sudo apt install curl lsb-release -y
 curl -O https://github.com/111iilll1/limoAppt/blob/main/script0506.sh
-chmod +x ubuntu.sh
-./ubuntu.sh
+chmod +x script0506.sh
+./script0506.sh
 ```
 
 
