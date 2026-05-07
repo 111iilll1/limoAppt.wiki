@@ -1,1 +1,0 @@
-https://github.com/0xJacky/nginx-ui
