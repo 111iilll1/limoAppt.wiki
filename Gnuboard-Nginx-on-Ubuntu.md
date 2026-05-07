@@ -17,3 +17,5 @@ sudo apt update
 sudo apt install samba
 smbd --version
 ```
+
+https://github.com/111iilll1/limoAppt/wiki/%E2%96%A0-mariadb%E2%80%90server
