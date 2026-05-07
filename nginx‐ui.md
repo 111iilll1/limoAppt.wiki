@@ -33,7 +33,7 @@ https://chatgpt.com/s/t_69fbf97dafbc8191b8580899563ea319
 http://localhost:9010/#/backup/backup-and-restore
 
 # Advantage?
-You can see system resources at once.
-You can rearrange sites you manage.
-You can manage domains you own.
-You can backup and restore.
+* You can see system resources at once.
+* You can rearrange sites you manage.
+* You can manage domains you own.
+* You can backup and restore.
