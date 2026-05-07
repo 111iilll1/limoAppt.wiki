@@ -60,7 +60,8 @@ sudo systemctl restart mariadb
 sudo tail -f /var/log/nginx/error.log 
 ```
 
-# nginx stream 모듈이 설치 안 됨 Error Fix (https://chatgpt.com/s/t_69fc20d855f48191807e0184a378a996)
+# nginx stream 모듈이 설치 안 됨 Error Fix 
+https://chatgpt.com/s/t_69fc20d855f48191807e0184a378a996
 ```
 nginx -V
 ```
@@ -100,13 +101,3 @@ stream {
 ```
 sudo nano /etc/nginx/nginx.conf
 ```
-
-
-
-
-
-
-
-
-
-
