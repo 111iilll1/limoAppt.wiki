@@ -4,17 +4,13 @@ https://github.com/0xJacky/nginx-ui
 ![alt](https://github.com/0xJacky/nginx-ui/blob/dev/resources/screenshots/dashboard_en.png)
 
 # Install Docker
-  138  # Update package index
-  139  sudo apt update
-  140  # Install Docker
-  141  sudo apt install -y docker.io
-  142  # Enable and start Docker service
-  143  sudo systemctl enable docker
-  144  sudo systemctl start docker
-  145  # Install Docker Compose
-  146  sudo apt install -y docker-compose
-  147  docker --version
-  148  docker-compose --version
+sudo apt update
+sudo apt install -y docker.io
+sudo systemctl enable docker
+sudo systemctl start docker
+sudo apt install -y docker-compose
+docker --version
+docker-compose --version
 
 # Install Nginx-Ui
   152  sudo docker pull nisarhassan12/nginx-ui:latest
