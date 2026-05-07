@@ -18,4 +18,16 @@ sudo apt install samba
 smbd --version
 ```
 
+Recommended after install:
+
+run 
+```
+sudo mysql_secure_installation
+```
+
+if Gnuboard asks for additional writable folders, set them with: 
+```
+sudo chown -R www-data:www-data /var/www/gnuboard && sudo chmod -R 775 /var/www/gnuboard/data
+```
+
 https://github.com/111iilll1/limoAppt/wiki/%E2%96%A0-mariadb%E2%80%90server
