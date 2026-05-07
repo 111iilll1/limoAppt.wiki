@@ -1,6 +1,61 @@
+2️⃣ Nginx 웹서버 설치
 ```
 curl http://localhost
 systemctl status nginx.service
 sudo systemctl restart nginx
 journalctl -xeu nginx.service
+```
+2️⃣ Nginx Log. NGINX 로그를 확인하기 위해 아래 명령어를 사용하면 됩니다:
+```
+    1. 접속 로그 (access.log) NGINX에서 클라이언트의 요청 로그를 확인하려면:
+    sudo tail -f /var/log/nginx/access.log
+
+    2. 에러 로그 (error.log) 에러 메시지나 문제 발생 이유를 분석하려면:
+    sudo tail -f /var/log/nginx/error.log
+
+    3. 모든 로그를 한 번에 확인하려면: 최근 NGINX와 관련된 로그를 빠르게 보려면:
+    sudo journalctl -u nginx
+```
+
+4️⃣ Nginx + PHP 연동 설정
+```
+    sudo nano /etc/nginx/sites-available/default
+
+    location ~ \.php$ 부분 찾아서 주석 해제하고 수정:
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php-fpm.sock;
+    }
+```
+저장: Ctrl+O → Enter → Ctrl+X
+
+Nginx 재시작:
+```
+sudo systemctl restart nginx
+```
+📁 파일 위치 정리
+
+| 항목         | 경로                                 |
+| ---------- | ---------------------------------- |
+| 웹 파일       | /var/www/html/                     |
+| Nginx 설정   | /etc/nginx/sites-available/default |
+| PHP 설정     | /etc/php/버전/fpm/php.ini            |
+| MariaDB 설정 | /etc/mysql/mariadb.conf.d/         |
+
+
+🔥 자주 쓰는 명령어
+```
+# 서비스 상태 확인
+sudo systemctl status nginx
+sudo systemctl status php8.2-fpm
+sudo systemctl status mariadb
+
+# 서비스 재시작
+sudo systemctl restart nginx
+sudo systemctl restart php8.2-fpm
+sudo systemctl restart mariadb
+
+# 로그 확인
+sudo tail -f /var/log/nginx/error.log 
 ```
