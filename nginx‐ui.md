@@ -23,7 +23,7 @@ sudo docker run -d   --name nginx-uix   -p 9010:9000   -v /etc/nginx:/etc/nginx 
 # Find Secret Code
 ```
 sudo find / -name ".install_secret" 2>/dev/null
-sudo cat /var/lib/docker/rootfs/overlayfs/c55e48ecafccacf72b141f544aa2dc187eb982e6827e8db25f3d631fa7ea38e6/etc/nginx-ui/.install_secret
+sudo cat /var/lib/docker/rootfs/overlayfs/c538e6/etc/nginx-ui/.install_secret
 ```
 
 # Nginx UI 설치 Install Secret 일회용 비밀번호 (Docker)
