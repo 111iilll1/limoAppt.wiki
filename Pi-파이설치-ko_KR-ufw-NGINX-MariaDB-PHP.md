@@ -7,8 +7,9 @@
 2. 필수 패키지 설치. 다음 명령어를 사용하여 한국어 폰트(fonts-nanum)와 입력기(ibus-hangul)를 설치
 3. 추가 폰트 설치. 이모티콘이 제대로 표시되게 하려면 추가적인 Noto 폰트를 설치
 
-    sudo apt update && sudo apt upgrade -y
     sudo locale-gen ko_KR.UTF-8 && sudo update-locale LANG=ko_KR.UTF-8
+
+    sudo apt update && sudo apt upgrade -y
     sudo apt update && sudo apt install fonts-nanum ibus-hangul -y 
     sudo apt install fonts-noto-color-emoji -y 
 
