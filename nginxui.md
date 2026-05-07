@@ -4,6 +4,7 @@ https://github.com/0xJacky/nginx-ui
 ![alt](https://github.com/0xJacky/nginx-ui/blob/dev/resources/screenshots/dashboard_en.png)
 
 # Install Docker
+```
 sudo apt update
 sudo apt install -y docker.io
 sudo systemctl enable docker
@@ -11,14 +12,19 @@ sudo systemctl start docker
 sudo apt install -y docker-compose
 docker --version
 docker-compose --version
+```
 
 # Install Nginx-Ui
-  152  sudo docker pull nisarhassan12/nginx-ui:latest
-  160  sudo docker run -d   --name nginx-uix   -p 9010:9000   -v /etc/nginx:/etc/nginx   -v /var/www:/var/www   -v /var/log/nginx:/var/log/nginx   -v /var/run/docker.sock:/var/run/docker.sock:ro   uozi/nginx-ui:latest
+```
+sudo docker pull nisarhassan12/nginx-ui:latest
+sudo docker run -d   --name nginx-uix   -p 9010:9000   -v /etc/nginx:/etc/nginx   -v /var/www:/var/www   -v /var/log/nginx:/var/log/nginx   -v /var/run/docker.sock:/var/run/docker.sock:ro   uozi/nginx-ui:latest
+```
 
 # Find Secret Code
-  161  sudo find / -name ".install_secret" 2>/dev/null
-  165  sudo cat /var/lib/docker/rootfs/overlayfs/c55e48ecafccacf72b141f544aa2dc187eb982e6827e8db25f3d631fa7ea38e6/etc/nginx-ui/.install_secret
+```
+sudo find / -name ".install_secret" 2>/dev/null
+sudo cat /var/lib/docker/rootfs/overlayfs/c55e48ecafccacf72b141f544aa2dc187eb982e6827e8db25f3d631fa7ea38e6/etc/nginx-ui/.install_secret
+```
 
 # Nginx UI 설치 Install Secret 일회용 비밀번호 (Docker)
 https://chatgpt.com/s/t_69fbf97dafbc8191b8580899563ea319
