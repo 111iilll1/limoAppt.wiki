@@ -15,7 +15,8 @@ systemctl status php8.3-fpm
 # 2. edit php.ini
 ```
 sudo nano /etc/php/8.3/fpm/php.ini
-
+```
+```
 upload_max_filesize = 100M
 post_max_size = 100M
 memory_limit = 256M
