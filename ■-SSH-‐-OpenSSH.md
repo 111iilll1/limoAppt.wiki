@@ -93,12 +93,18 @@ C:\Users\a>ssh-keygen -R 192.168.132.11
 # ssh-vscode Connection
 [chatgpt](https://chatgpt.com/s/t_69fd4fb331808191b6e2bf09b880beeb)
 ```
+# 파일 권한 확인
+ls -l /var/www/gnuboard/theme/basic/head.php
+# 그리고 상위 폴더:
+ls -ld /var/www
+ls -ld /var/www/gnuboard
+#4. 새 파일도 그룹 유지되도록 설정 (중요)
+sudo find /var/www/gnuboard -type d -exec chmod g+s {} \;
+
 id
 sudo usermod -aG www-data luel
 sudo chown -R luel:www-data /var/www/gnuboard
-
-
-
+# reboot (서버 머신에서 명령어 치면 더 잘됨)
 ```
 # 이렇게 나와야 정상:
 groups=1000(luel),33(www-data),...
