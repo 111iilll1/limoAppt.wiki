@@ -1,3 +1,7 @@
+🔥 Ubuntu Together
+https://ubuntu.jeasu.kim/24.04/
+SMB/CIFS(Folder)
+
 🔥 Samba 설치
 sudo apt update
 sudo apt install samba -y
