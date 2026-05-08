@@ -11,3 +11,9 @@ sudo apt install php8.2-fpm
 
 systemctl status php8.3-fpm
 ```
+
+# Edit php.ini
+```
+
+
+```
