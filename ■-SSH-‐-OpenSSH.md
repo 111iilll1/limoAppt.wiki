@@ -90,9 +90,8 @@ The fingerprint for the ED25519 key sent by the remote host is
 C:\Users\a>ssh-keygen -R 192.168.132.11
 ```
 
-
-
 # ssh-vscode Connection
+https://chatgpt.com/s/t_69fd4fb331808191b6e2bf09b880beeb
 ```
 id
 sudo usermod -aG www-data luel
