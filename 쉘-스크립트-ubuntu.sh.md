@@ -1,13 +1,9 @@
 ``` 
-🔧 Ubuntu 스크립트 
-#!/bin/bash
-#############################################
-# 🐧 Tom's Ubuntu/WSL 자동 설치 스크립트
-# 용도: 웹서버 + 개발 환경 구축
 sudo apt install curl lsb-release -y
-curl -O 192.168.132.58/openclaw/ubuntu.sh
+curl -O https://raw.githubusercontent.com/111iilll1/limoAppt/refs/heads/main/ubuntu.sh
 chmod +x ubuntu.sh
 ./ubuntu.sh
+
 #############################################
 
 set -e  # 에러 발생시 중단
