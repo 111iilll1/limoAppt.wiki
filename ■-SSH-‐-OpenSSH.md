@@ -89,3 +89,17 @@ The fingerprint for the ED25519 key sent by the remote host is
 
 C:\Users\a>ssh-keygen -R 192.168.132.11
 ```
+
+
+
+# ssh-vscode Connection
+```
+id
+sudo usermod -aG www-data luel
+sudo chown -R luel:www-data /var/www/gnuboard
+
+
+
+```
+# 이렇게 나와야 정상:
+groups=1000(luel),33(www-data),...
