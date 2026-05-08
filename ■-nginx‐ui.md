@@ -37,3 +37,9 @@ http://localhost:9010/#/backup/backup-and-restore
 * You can rearrange sites you manage.
 * You can manage domains you own.
 * You can backup and restore.
+
+# Docker restart after reboot
+```
+sudo docker ps
+sudo docker update --restart unless-stopped nginx-uix
+```
