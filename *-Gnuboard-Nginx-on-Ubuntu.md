@@ -5,6 +5,7 @@ https://blog.naver.com/webhackyo/224059319408?trackingCode=rss
 
 # Auto Install
 ```
+sudo apt update && sudo apt upgrade -y
 sudo apt install curl lsb-release -y
 curl -O https://raw.githubusercontent.com/111iilll1/limoAppt/refs/heads/main/script0506.sh
 chmod +x script0506.sh
