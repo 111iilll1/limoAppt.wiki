@@ -110,5 +110,10 @@ sudo chown -R luel:www-data /var/www/gnuboard
 // reboot (서버 머신에서 명령어 치면 더 잘됨)
 ```
 
+```
+id
+sudo usermod -aG www-data luel
+sudo chown -R luel:www-data /var/www/gnuboard
+```
 # 이렇게 나와야 정상:
 groups=1000(luel),33(www-data),...
