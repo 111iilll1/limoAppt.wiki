@@ -11,6 +11,15 @@ Enter password:
 root@luel-Think:/var/www# ls
 aaa  gnu33.sql
 ```
+# mySql commends
+```
+CREATE DATABASE mydatabase;
+SHOW DATABASES;
+
+CREATE USER 'myuser'@'localhost' IDENTIFIED BY 'mypassword';
+GRANT ALL PRIVILEGES ON mydatabase.* TO 'myuser'@'localhost';
+FLUSH PRIVILEGES;
+```
 
 # phpMyAdmin install
 [ChatGPT](https://chatgpt.com/s/t_69fd558c647c8191b726697b45c5a5db)
