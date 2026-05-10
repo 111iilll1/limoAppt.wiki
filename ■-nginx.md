@@ -136,6 +136,10 @@ server {
         index index.html;
     }
 }
+
+# 백업 만들기
+sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.backup
+sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.$(date +%F-%H%M%S).bak
 ```
 
 
