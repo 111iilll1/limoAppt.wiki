@@ -22,3 +22,8 @@ post_max_size = 100M
 memory_limit = 256M
 max_execution_time = 300
 ```
+
+# 3. server
+```
+luel@luel-Think:/var/www/kis$ php -S localhost:8000
+```
