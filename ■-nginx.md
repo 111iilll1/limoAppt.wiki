@@ -101,3 +101,41 @@ stream {
 ```
 sudo nano /etc/nginx/nginx.conf
 ```
+
+# Option 2 — Multiple Static Websites
+
+```
+/var/www/
+├── site1/
+├── site2/
+├── site3/
+```
+
+
+```
+server {
+    listen 80;
+    server_name localhost;
+
+    location /site1/ {
+        alias /var/www/site1/;
+        index index.html;
+    }
+
+    location /site2/ {
+        alias /var/www/site2/;
+        index index.html;
+    }
+
+    location /site3/ {
+        alias /var/www/site3/;
+        index index.html;
+    }
+}
+```
+
+
+```
+http://localhost/site1
+http://localhost/site2
+```
