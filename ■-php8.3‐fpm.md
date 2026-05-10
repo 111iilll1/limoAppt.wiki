@@ -25,5 +25,5 @@ max_execution_time = 300
 
 # 3. server
 ```
-luel@luel-Think:/var/www/kis$ php -S localhost:8000
+luel@luel-Think:/var/www/aaa$ php -S localhost:8000
 ```
