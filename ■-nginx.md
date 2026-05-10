@@ -58,6 +58,10 @@ sudo systemctl restart mariadb
 
 # 로그 확인
 sudo tail -f /var/log/nginx/error.log 
+
+# 백업 만들기
+sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.backup
+sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.$(date +%F-%H%M%S).bak
 ```
 
 # nginx stream 모듈이 설치 안 됨 Error Fix 
