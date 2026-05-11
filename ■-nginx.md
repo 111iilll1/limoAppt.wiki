@@ -209,16 +209,38 @@ sudo find /var/www/gnuboard -type f -exec chmod 644 {} \;
 ls -l /var/log/nginx/error.log | tail -50
 sudo tail -50 /var/log/nginx/error.log
 sudo tail -f /var/log/nginx/error.log
-
-
-
-
-
-
-
-
-
 ```
+# cat /etc/nginx/sites-available/default
+```
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    server_name _;
+
+    root /var/www;
+    index index.php index.html index.htm;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~* \.(jpg|jpeg|gif|png|css|js|ico|xml|svg|webp|woff|woff2|ttf)$ {
+        expires max;
+        log_not_found off;
+    }
+
+    location ~ /\.(ht|git) {
+        deny all;
+    }
+}
+```
+
 
 
 
