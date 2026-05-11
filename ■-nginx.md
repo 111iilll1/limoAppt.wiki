@@ -174,6 +174,45 @@ sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default
 # You can also inspect exactly what nginx is loading with:
 grep -R "listen 80 default_server" /etc/nginx/sites-enabled/
 
+# Check the full nginx config tree:
+grep -R "default_server" /etc/nginx/
+
+# Also inspect loaded configs directly:
+sudo nginx -T | grep default_server
+
+# Check permissions (VERY common cause of 403)
+namei -l /var/www/gnuboard
+ls -ld /var/www /var/www/gnuboard
+sudo chmod -R 755 /var/www/gnuboard
+
+# /kissingram folder probably has no index.php
+ls -la /var/www/gnuboard
+
+# 2. Ownership looks suspicious
+sudo chown -R www-data:www-data /var/www/gnuboard
+sudo chmod -R 755 /var/www/gnuboard
+
+# 3. Confirm nginx user
+ps aux | grep nginx
+www-data
+
+# Quick “most likely fix” (do this first)
+sudo chown -R www-data:www-data /var/www/gnuboard
+sudo chmod -R 755 /var/www/gnuboard
+sudo systemctl reload nginx
+
+# Fix (this is the real solution)
+sudo find /var/www/gnuboard -type d -exec chmod 755 {} \;
+sudo find /var/www/gnuboard -type f -exec chmod 644 {} \;
+
+# If it still fails
+ls -l /var/log/nginx/error.log | tail -50
+sudo tail -50 /var/log/nginx/error.log
+sudo tail -f /var/log/nginx/error.log
+
+
+
+
 
 
 
