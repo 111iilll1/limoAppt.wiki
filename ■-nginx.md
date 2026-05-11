@@ -185,7 +185,7 @@ namei -l /var/www/gnuboard
 ls -ld /var/www /var/www/gnuboard
 sudo chmod -R 755 /var/www/gnuboard
 
-# /kissingram folder probably has no index.php
+# /gnuboard folder probably has no index.php
 ls -la /var/www/gnuboard
 
 # 2. Ownership looks suspicious
