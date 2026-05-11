@@ -152,12 +152,32 @@ sudo nginx -t
 sudo systemctl reload nginx
 # sudo unlink /etc/nginx/sites-enabled/default
 
+# You can also find all duplicate default_server declarations with:
 grep -R "default_server" /etc/nginx/sites-enabled/
 
+# If you also want to delete the actual config file itself:
 sudo rm /etc/nginx/sites-enabled/gnuboard
 
 # To check whether gnuboard is a symlink and where it points:
 ls -l /etc/nginx/sites-enabled/
+
+# To see all nginx symlinks more clearly:
+find -L /etc/nginx/sites-enabled -type l -ls
+
+# To see all nginx symlinks more clearly:
+file /etc/nginx/sites-enabled/gnuboard
+/etc/nginx/sites-enabled/gnuboard: symbolic link to /etc/nginx/sites-available/gnuboard
+
+# Create symlink:
+sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default
+
+# You can also inspect exactly what nginx is loading with:
+grep -R "listen 80 default_server" /etc/nginx/sites-enabled/
+
+
+
+
+
 
 ```
 
