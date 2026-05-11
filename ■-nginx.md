@@ -141,9 +141,33 @@ server {
 sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.backup
 sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.$(date +%F-%H%M%S).bak
 ```
-
-
 ```
 http://localhost/site1
 http://localhost/site2
 ```
+
+2️⃣ symlink and conf
+```
+sudo nginx -t
+sudo systemctl reload nginx
+# sudo unlink /etc/nginx/sites-enabled/default
+
+grep -R "default_server" /etc/nginx/sites-enabled/
+
+sudo rm /etc/nginx/sites-enabled/gnuboard
+
+# To check whether gnuboard is a symlink and where it points:
+ls -l /etc/nginx/sites-enabled/
+
+```
+
+
+
+
+
+
+
+
+
+
+
