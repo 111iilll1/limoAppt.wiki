@@ -21,6 +21,11 @@ GRANT ALL PRIVILEGES ON mydatabase.* TO 'myuser'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
+# DBeaver Community
+```
+App Center -> DBeaver 
+```
+
 # phpMyAdmin install
 [ChatGPT](https://chatgpt.com/s/t_69fd558c647c8191b726697b45c5a5db)
 
