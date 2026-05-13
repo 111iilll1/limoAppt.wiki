@@ -1,4 +1,4 @@
-# Safer approach
+3️⃣ Safer approach
 * 7 → owner (full)
 * 7 → group (full)
 * 5 → others (read/execute only)
