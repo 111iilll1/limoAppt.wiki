@@ -7,3 +7,8 @@ chown -R www-data:www-data gnuboard
 chmod 755 gnuboard
 chmod 775 gnuboard
 ```
+
+3️⃣ Use a temporary root file manager
+```
+root@luel-Think:/var/www# sudo nautilus
+```
