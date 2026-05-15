@@ -39,7 +39,7 @@ App Center -> DBeaver
 310  sudo nautilus
 311  snap list | grep dbeaver
 
-315  sudo mariadb-dump -u luel -p kkk > kiss26.sql
+315  sudo mariadb-dump -u luel -p kkk > kkkk26.sql
 
 321  sudo mysql -u root -p
 # Move it somewhere intended for backups:
@@ -61,17 +61,17 @@ App Center -> DBeaver
 360  mariadb -u luel -p kkk < gnuboard.sql 
 363  sudo mysql -u root -p
 
-# If the database kiss does not exist yet:
-sudo mysql -u root -p -e "CREATE DATABASE kiss CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+# If the database kkkk does not exist yet:
+sudo mysql -u root -p -e "CREATE DATABASE kkkk CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 
 # Then restore:
-sudo mysql -u root -p kiss < kiss26.sql
+sudo mysql -u root -p kkkk < kkkk26.sql
 
 # You can also quickly check remaining incompatible collations:
-grep -n "0900" kiss26.sql
+grep -n "0900" kkkk26.sql
 
-380  sudo cp /home/luel/Downloads/kiss26.sql /var/www/
-384  sudo mysql -u root -p kiss < kiss26.sql
+380  sudo cp /home/luel/Downloads/kkkk26.sql /var/www/
+384  sudo mysql -u root -p kkkk < kkkk26.sql
 
 # 1. Check current DB packages
 385  mysql --version
@@ -101,9 +101,9 @@ MySQL Server & Cluster → mysql-8.0
 410  sudo apt install mysql-server -y
 411  mysql --version
 412  sudo mysql_secure_installation
-420  sudo mysql -u root -p kiss < kiss26.sql
+420  sudo mysql -u root -p kkkk < kkkk26.sql
 
 # 7. Create database
-CREATE DATABASE kiss CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE kkkk CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 EXIT;
 ```
