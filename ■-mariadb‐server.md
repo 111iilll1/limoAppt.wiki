@@ -16,6 +16,11 @@ aaa  gnu33.sql
 CREATE DATABASE mydatabase;
 SHOW DATABASES;
 
+MariaDB [(none)]> USE gnuboard;
+Database changed
+
+MariaDB [gnuboard]> SHOW TABLES;
+
 CREATE USER 'myuser'@'localhost' IDENTIFIED BY 'mypassword';
 GRANT ALL PRIVILEGES ON mydatabase.* TO 'myuser'@'localhost';
 FLUSH PRIVILEGES;
