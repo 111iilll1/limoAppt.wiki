@@ -42,11 +42,13 @@ App Center -> DBeaver
   315  sudo mariadb-dump -u luel -p kkk > kiss26.sql
 
   321  sudo mysql -u root -p
-
+# Move it somewhere intended for backups:
   327  sudo mkdir -p /backup/mysql
   328  sudo mv gnu333.sql /backup/mysql/
+# Then verify:
   329  ls -lh /backup/mysql/
-  330  ls
+
+
   331  cp Untitled.zip /backup/mysql/
   332  sudo cp Untitled.zip /backup/mysql/
   342  sudo mariadb -u luel -p kkk < gnu333.sql
