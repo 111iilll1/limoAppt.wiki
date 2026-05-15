@@ -34,3 +34,63 @@ App Center -> DBeaver
 # phpMyAdmin install
 [ChatGPT](https://chatgpt.com/s/t_69fd558c647c8191b726697b45c5a5db)
 
+# Second
+```
+  310  sudo nautilus
+  311  snap list | grep dbeaver
+
+  315  sudo mariadb-dump -u luel -p kkk > kiss26.sql
+
+  321  sudo mysql -u root -p
+
+  327  sudo mkdir -p /backup/mysql
+  328  sudo mv gnu333.sql /backup/mysql/
+  329  ls -lh /backup/mysql/
+  330  ls
+  331  cp Untitled.zip /backup/mysql/
+  332  sudo cp Untitled.zip /backup/mysql/
+  342  sudo mariadb -u luel -p kkk < gnu333.sql
+  345  sudo mariadb -u root -p kkk < gnu333.sql
+
+  347  sudo mysql -u root -p
+  348  sudo mysql -u root -p gnuboard > gnuboard.sql
+  349  sudo mariadb-dump -u root -p gnuboard > ~/gnuboard.sql
+
+  357  sudo sh -c 'mariadb-dump -u root -p gnuboard > /backup/mysql/gnuboard.sql'
+  360  mariadb -u luel -p kkk < gnuboard.sql 
+  363  sudo mysql -u root -p
+
+  380  sudo cp /home/luel/Downloads/kiss26.sql /var/www/
+  384  sudo mysql -u root -p kiss < kiss26.sql
+  385  mysql --version
+  386  mariadb --version
+  387  dpkg -l | grep -E 'mariadb|mysql'
+  388  sudo mariadb-dump --all-databases --single-transaction > ~/all-db-backup.sql
+  397  gzip ~/all-db-backup.sql
+
+  401  sudo systemctl stop mariadb
+  402  sudo apt remove --purge mariadb-server mariadb-client mariadb-common -y
+  403  sudo apt autoremove -y
+  404  sudo rm -rf /var/lib/mysql
+  405  sudo rm -rf /etc/mysql
+  406  cd /tmp
+  407  wget https://dev.mysql.com/get/mysql-apt-config_0.8.33-1_all.deb
+  408  sudo dpkg -i mysql-apt-config_0.8.33-1_all.deb
+  409  sudo apt update
+  410  sudo apt install mysql-server -y
+  411  mysql --version
+  412  sudo mysql_secure_installation
+  420  sudo mysql -u root -p kiss < kiss26.sql
+
+
+
+
+
+
+
+
+
+
+
+
+```
