@@ -107,3 +107,32 @@ MySQL Server & Cluster → mysql-8.0
 CREATE DATABASE kkkk CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 EXIT;
 ```
+
+# change the MySQL root password
+```
+# You can change the MySQL root password
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'asdf';
+FLUSH PRIVILEGES;
+
+# If ALTER USER fails, try:
+UPDATE mysql.user
+SET authentication_string = PASSWORD('NewStrongPassword')
+WHERE User = 'root' AND Host = 'localhost';
+
+FLUSH PRIVILEGES;
+
+# Check which authentication plugin root is using:
+SELECT user, host, plugin FROM mysql.user WHERE user='root';
+
+# Recommended approach on Ubuntu
+CREATE USER 'adminuser'@'localhost' IDENTIFIED BY 'StrongPassword';
+GRANT ALL PRIVILEGES ON *.* TO 'adminuser'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+
+# You can also check the current password policy settings:
+SHOW VARIABLES LIKE 'validate_password%';
+
+# If you want to reduce the password policy temporarily:
+SET GLOBAL validate_password.policy=LOW;
+SET GLOBAL validate_password.length=4;
+```
