@@ -33,3 +33,13 @@ sudo chown -R www-data:www-data /var/www/gnuboard && sudo chmod -R 775 /var/www/
 
 # Install mariaDB:
 https://github.com/111iilll1/limoAppt/wiki/%E2%96%A0-mariadb%E2%80%90server
+
+# Download Gnuboard5 master.zip
+```
+# https://blog.naver.com/webhackyo/224059319408?trackingCode=rss
+  463  sudo wget https://github.com/gnuboard/gnuboard5/archive/refs/heads/master.zip
+  466  sudo unzip master.zip
+  470  mv gnuboard5-master-error
+  472  sudo chown -R www-data:www-data gnuboard5-master
+  474  sudo rm -rf master.zip gnuboard-master
+```
