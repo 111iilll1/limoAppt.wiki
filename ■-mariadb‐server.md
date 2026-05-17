@@ -39,14 +39,13 @@ App Center -> DBeaver
 310  sudo nautilus
 311  snap list | grep dbeaver
 
-315  sudo mariadb-dump -u luel -p kkk > kkkk26.sql
-
-321  sudo mysql -u root -p
 # Move it somewhere intended for backups:
 327  sudo mkdir -p /backup/mysql
 328  sudo mv gnu333.sql /backup/mysql/
+
 # Then verify:
 329  ls -lh /backup/mysql/
+
 # Copy to another folder
 332  sudo cp Untitled.zip /backup/mysql/
 
@@ -57,6 +56,7 @@ App Center -> DBeaver
 
 # Backup
 348  sudo mysql -u root -p gnuboard > gnuboard.sql
+315  sudo mariadb-dump -u luel -p kkk > kkkk26.sql
 349  sudo mariadb-dump -u root -p gnuboard > ~/gnuboard.sql
 357  sudo sh -c 'mariadb-dump -u root -p gnuboard > /backup/mysql/gnuboard.sql'
 
@@ -106,7 +106,6 @@ MySQL Server & Cluster → mysql-8.0
 CREATE DATABASE kkkk CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 EXIT;
 ```
-
 # change the MySQL root password
 ```
 # You can change the MySQL root password
