@@ -1,7 +1,7 @@
 # WakeUp & ShutDown
 https://chatgpt.com/s/t_6a091b0e52f88191aa885fbec9451afb
 
-Here’s a cleaner and safer version:
+# Here’s a cleaner and safer version:
 ```
 #!/bin/bash
 
