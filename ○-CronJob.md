@@ -58,6 +58,10 @@ echo "Cleanup completed."
 
 echo "All backups finished successfully."
 ```
+# Test it manually:
+```
+sudo /home/scripts/backup_gnuboard.sh
+```
 /home/scripts/backup_gnuboard.sh
 ```
 #!/bin/bash
