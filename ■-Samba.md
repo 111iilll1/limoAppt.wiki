@@ -291,32 +291,24 @@ sudo systemctl restart smbd.service
    55  sudo smbpasswd -a luel
    56  sudo systemctl restart smbd
 
-  600  sudo apt install fastfetch -y
-  601  fastfetch
   602  sudo apt install ncdu -y
   603  ncdu /
   604  sudo apt install iftop -y
   605  sudo iftop
-  606  sudo apt install iftop -y
-  607  sudo iftop
-  608  sudo apt install fastfetch -y
-  609  fastfetch
   610  wget https://github.com/fastfetch-cli/fastfetch/releases/latest/download/fastfetch-linux-amd64.deb
   611  sudo apt install ./fastfetch-linux-amd64.deb
   612  fastfetch
-  613  sudo apt update sudo apt install samba -y
+  
   614  sudo apt update && sudo apt upgrade -y
   615  sudo apt install samba -y
   616  smbd --version
-  617  sudo mkdir -p /srv/samba/share
-  618  sudo chmod 777 /srv/samba/share
-  619  sudo mkdir -p /srv/samba/share
-  620  sudo chmod 777 /srv/samba/share
+  
   621  sudo mkdir -p /srv/samba/share
   622  sudo chmod 777 /srv/samba/share
+  
   623  sudo nano /etc/samba/smb.conf
   624  cd /srv/samba/share
-  625  ls
+  
   626  sudo smbpasswd -a luel
   627  sudo nano /etc/samba/smb.conf
   628  sudo systemctl restart smbd
@@ -324,6 +316,4 @@ sudo systemctl restart smbd.service
   630  sudo ufw allow samba
   631  sudo ufw status
   632  testparm
-  633  history
-
 ```
