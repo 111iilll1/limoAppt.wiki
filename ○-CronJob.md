@@ -1,3 +1,59 @@
+Here’s a cleaner and safer version:
+```
+#!/bin/bash
+
+set -e
+
+# ===== SETTINGS =====
+DB_NAME="gnuboard"
+DB_USER="user"
+DB_PASS="password"
+
+WEB_ROOT="/var/www/gnuboard"
+BACKUP_ROOT="/home/backup"
+
+DB_BACKUP_DIR="$BACKUP_ROOT/db"
+FILES_BACKUP_DIR="$BACKUP_ROOT/files"
+
+DATE=$(date +"%Y-%m-%d_%H-%M-%S")
+
+# ===== CREATE DIRECTORIES =====
+mkdir -p "$DB_BACKUP_DIR"
+mkdir -p "$FILES_BACKUP_DIR"
+
+# ===== DATABASE BACKUP =====
+echo "Starting database backup..."
+
+mysqldump \
+    --single-transaction \
+    --quick \
+    --lock-tables=false \
+    -u"$DB_USER" \
+    -p"$DB_PASS" \
+    "$DB_NAME" \
+| gzip > "$DB_BACKUP_DIR/${DB_NAME}_${DATE}.sql.gz"
+
+echo "Database backup completed."
+
+# ===== WEBSITE FILES BACKUP =====
+echo "Starting website files backup..."
+
+tar -czf \
+    "$FILES_BACKUP_DIR/gnuboard_files_${DATE}.tar.gz" \
+    "$WEB_ROOT"
+
+echo "Files backup completed."
+
+# ===== DELETE OLD BACKUPS (7 DAYS) =====
+echo "Deleting old backups..."
+
+find "$DB_BACKUP_DIR" -type f -mtime +7 -delete
+find "$FILES_BACKUP_DIR" -type f -mtime +7 -delete
+
+echo "Cleanup completed."
+
+echo "All backups finished successfully."
+```
 /home/scripts/backup_gnuboard.sh
 ```
 #!/bin/bash
