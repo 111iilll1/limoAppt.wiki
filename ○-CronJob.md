@@ -188,7 +188,8 @@ crontab -e
 # Restore examples
 ```
 # Restore database
-gunzip < gnuboard_2026-05-16_01-00-00.sql.gz | mysql gnuboard
+gunzip < gnuboard_2026-05-16_01-00-00.sql.gz | mysql -u root -p gnuboard
+
 # Restore database
 tar -xzf gnuboard_files_2026-05-16_01-00-00.tar.gz -C /
 ```
