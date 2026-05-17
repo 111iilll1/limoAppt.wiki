@@ -3,8 +3,10 @@
 * 7 → group (full)
 * 5 → others (read/execute only)
 ```
-sudo chown -R www-data:www-data gnuboard 
 sudo chmod 775 gnuboard
+sudo chown -R www-data:www-data /var/www/gnuboard
+sudo chmod -R 775 /var/www/gnuboard/data
+sudo chown -R luel:luel /var/www/gnuboard/
 ```
 
 3️⃣ Use a temporary root file manager
