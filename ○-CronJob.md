@@ -1,3 +1,4 @@
+https://chatgpt.com/s/t_6a09158d583c8191bef7258b7afd6e16
 # Example full backup script:
 ```
 #!/bin/bash
@@ -36,6 +37,7 @@ mysqldump --single-transaction --quick --lock-tables=false gnuboard \
 | gzip > /backup/gnuboard_$(date +\%F).sql.gz
 ```
 
+https://chatgpt.com/s/t_6a0915a7a9008191960ff283b91636ee
 # Example full backup script:
 ```
 #!/bin/bash
