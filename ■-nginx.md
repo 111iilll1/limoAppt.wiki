@@ -1,3 +1,50 @@
+@ fffff
+```
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    server_name localhost;
+
+    root /var/www;
+    index index.php index.html index.htm;
+
+    location / {
+        try_files $uri $uri/ @rewrite;
+    }
+
+    location @rewrite {
+        rewrite ^/([^/]+)/content/([0-9a-zA-Z_]+)$ /$1/bbs/content.php?co_id=$2&rewrite=1 last;
+        rewrite ^/([^/]+)/content/([^/]+)/$ /$1/bbs/content.php?co_seo_title=$2&rewrite=1 last;
+        rewrite ^/([^/]+)/rss/([0-9a-zA-Z_]+)$ /$1/bbs/rss.php?bo_table=$2 last;
+        rewrite ^/([^/]+)/([0-9a-zA-Z_]+)$ /$1/bbs/board.php?bo_table=$2&rewrite=1 last;
+        rewrite ^/([^/]+)/([0-9a-zA-Z_]+)/write$ /$1/bbs/write.php?bo_table=$2&rewrite=1 last;
+        rewrite ^/([^/]+)/([0-9a-zA-Z_]+)/([^/]+)/$ /$1/bbs/board.php?bo_table=$2&wr_seo_title=$3&rewrite=1 last;
+        rewrite ^/([^/]+)/([0-9a-zA-Z_]+)/([0-9]+)$ /$1/bbs/board.php?bo_table=$2&wr_id=$3&rewrite=1 last;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~* \.(jpg|jpeg|gif|png|css|js|ico|xml|svg|webp|woff|woff2|ttf)$ {
+        expires max;
+        log_not_found off;
+    }
+
+    location ~ /\.(ht|git) {
+        deny all;
+    }
+}
+```
+```
+sudo nano /etc/nginx/sites-available/default
+sudo systemctl restart nginx
+```
 2️⃣ Nginx 웹서버 설치
 ```
 curl http://localhost
