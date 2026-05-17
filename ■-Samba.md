@@ -132,7 +132,11 @@ sudo mkdir -p /data/samba
 sudo chown -R $USER:$USER /data/samba
 sudo chmod -R 775 /data/samba
 ```
-
+```
+sudo mkdir -p /srv/samba/share
+sudo chown -R luel:luel /srv/samba/share
+sudo chmod -R 775 /srv/samba/share
+```
 ---
 
 3️⃣ 삼바 설정 (핵심)
