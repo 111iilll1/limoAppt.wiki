@@ -50,16 +50,15 @@ App Center -> DBeaver
 # Copy to another folder
 332  sudo cp Untitled.zip /backup/mysql/
 
-# Backup
-345  sudo mariadb -u root -p kkk < gnu333.sql
-
 # Restore
-348  sudo mysql -u root -p gnuboard > gnuboard.sql
-349  sudo mariadb-dump -u root -p gnuboard > ~/gnuboard.sql
-
-357  sudo sh -c 'mariadb-dump -u root -p gnuboard > /backup/mysql/gnuboard.sql'
+345  sudo mariadb -u root -p kkk < gnu333.sql
 360  mariadb -u luel -p kkk < gnuboard.sql 
 363  sudo mysql -u root -p
+
+# Backup
+348  sudo mysql -u root -p gnuboard > gnuboard.sql
+349  sudo mariadb-dump -u root -p gnuboard > ~/gnuboard.sql
+357  sudo sh -c 'mariadb-dump -u root -p gnuboard > /backup/mysql/gnuboard.sql'
 
 # If the database kkkk does not exist yet:
 sudo mysql -u root -p -e "CREATE DATABASE kkkk CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
