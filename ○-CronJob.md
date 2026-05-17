@@ -10,7 +10,7 @@ set -e
 
 # ===== SETTINGS =====
 DB_NAME="gnuboard"
-DB_USER="user"
+DB_USER="root
 DB_PASS="password"
 
 WEB_ROOT="/var/www/gnuboard"
