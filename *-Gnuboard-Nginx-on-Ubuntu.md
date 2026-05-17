@@ -28,7 +28,10 @@ sudo mysql_secure_installation
 
 if Gnuboard asks for additional writable folders, set them with: 
 ```
-sudo chown -R www-data:www-data /var/www/gnuboard && sudo chmod -R 775 /var/www/gnuboard/data
+sudo chmod 775 gnuboard
+sudo chown -R www-data:www-data /var/www/gnuboard
+sudo chmod -R 775 /var/www/gnuboard/data
+sudo chown -R luel:luel /var/www/gnuboard/
 ```
 
 # Install mariaDB:
