@@ -11,6 +11,17 @@ Enter password:
 root@luel-Think:/var/www# ls
 aaa  gnu33.sql
 ```
+# Option 1: Start completely fresh
+```
+sudo mysql -u root -p -e "DROP DATABASE IF EXISTS zzz;"
+sudo mysql -u root -p -e "CREATE DATABASE zzz CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+sudo mysql -u root -p zzz < eeeee.sql
+```
+# How to fix it Option 1: Use INSERT IGNORE 
+```
+sed -i 's/INSERT INTO g5_board/INSERT IGNORE INTO g5_board/g' eeeee.sql
+sudo mysql -u root -p zzz < eeeee.sql
+```
 # mySql commends
 ```
 CREATE DATABASE mydatabase;
