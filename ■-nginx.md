@@ -1,4 +1,4 @@
-@ fffff
+@ cat /etc/nginx/sites-available/default (latest)
 ```
 server {
     listen 80 default_server;
