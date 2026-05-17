@@ -16,6 +16,8 @@ aaa  gnu33.sql
 sudo mysql -u root -p -e "DROP DATABASE IF EXISTS zzz;"
 sudo mysql -u root -p -e "CREATE DATABASE zzz CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 sudo mysql -u root -p zzz < eeeee.sql
+
+sudo chown -R www-data:www-data /var/www/zzz && sudo chmod -R 775 /var/www/zzz/data
 ```
 # How to fix it Option 1: Use INSERT IGNORE 
 ```
