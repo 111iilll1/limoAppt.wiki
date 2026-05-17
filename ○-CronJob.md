@@ -1,3 +1,43 @@
+/home/scripts/backup_gnuboard.sh
+```
+#!/bin/bash
+
+# Settings
+DB_NAME="gnuboard"
+DB_USER="user"
+DB_PASS="password"
+
+WEB_ROOT="/var/www/gnuboard"
+BACKUP_ROOT="/home/backup"
+
+BACKUP_DIR="/home/backup/mysql"
+DATE=$(date +"%Y-%m-%d_%H-%M-%S")
+
+DB_BACKUP_DIR="$BACKUP_ROOT/db"
+FILES_BACKUP_DIR="$BACKUP_ROOT/files"
+
+mkdir -p $BACKUP_DIR
+mkdir -p $DB_BACKUP_DIR
+mkdir -p $FILES_BACKUP_DIR
+ 
+# ===== DATABASE BACKUP =====
+# Backup database
+mysqldump -u$DB_USER -p$DB_PASS $DB_NAME \
+    > $BACKUP_DIR/${DB_NAME}_${DATE}.sql
+
+# Optional: gzip compress
+gzip $BACKUP_DIR/${DB_NAME}_${DATE}.sql
+mysqldump --single-transaction --quick --lock-tables=false $DB_NAME \
+| gzip > $DB_BACKUP_DIR/${DB_NAME}_${DATE}.sql.gz
+
+# ===== WEBSITE FILES BACKUP =====
+tar -czf $FILES_BACKUP_DIR/gnuboard_files_${DATE}.tar.gz $WEB_ROOT
+
+# ===== DELETE OLD BACKUPS (7 DAYS) =====
+find $BACKUP_DIR -type f -mtime +7 -name "*.gz" -delete
+find $DB_BACKUP_DIR -type f -mtime +7 -delete
+find $FILES_BACKUP_DIR -type f -mtime +7 -delete
+```
 https://chatgpt.com/s/t_6a09158d583c8191bef7258b7afd6e16
 # Example full backup script:
 ```
