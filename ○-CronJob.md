@@ -1,0 +1,81 @@
+# Example full backup script:
+```
+#!/bin/bash
+
+# Settings
+DB_NAME="gnuboard"
+DB_USER="your_mysql_user"
+DB_PASS="your_mysql_password"
+
+BACKUP_DIR="/home/backup/mysql"
+DATE=$(date +"%Y-%m-%d_%H-%M-%S")
+
+mkdir -p $BACKUP_DIR
+
+# Backup database
+mysqldump -u$DB_USER -p$DB_PASS $DB_NAME \
+    > $BACKUP_DIR/${DB_NAME}_${DATE}.sql
+
+# Optional: gzip compress
+gzip $BACKUP_DIR/${DB_NAME}_${DATE}.sql
+
+# Optional: delete backups older than 7 days
+find $BACKUP_DIR -type f -mtime +7 -name "*.gz" -delete
+```
+
+```
+mysqldump -uUSER -pPASSWORD gnuboard your_table_name > backup.sql
+mysqldump -uroot -psecret gnuboard g5_member > member_backup.sql
+```
+
+# 5. Verify cron is working
+```
+grep CRON /var/log/syslog
+cat /home/scripts/backup.log
+mysqldump --single-transaction --quick --lock-tables=false gnuboard \
+| gzip > /backup/gnuboard_$(date +\%F).sql.gz
+```
+
+# Example full backup script:
+```
+#!/bin/bash
+
+# ===== SETTINGS =====
+DB_NAME="gnuboard"
+
+WEB_ROOT="/var/www/gnuboard"
+BACKUP_ROOT="/home/backup"
+
+DATE=$(date +"%Y-%m-%d_%H-%M-%S")
+
+DB_BACKUP_DIR="$BACKUP_ROOT/db"
+FILES_BACKUP_DIR="$BACKUP_ROOT/files"
+
+mkdir -p $DB_BACKUP_DIR
+mkdir -p $FILES_BACKUP_DIR
+
+# ===== DATABASE BACKUP =====
+mysqldump --single-transaction --quick --lock-tables=false $DB_NAME \
+| gzip > $DB_BACKUP_DIR/${DB_NAME}_${DATE}.sql.gz
+
+# ===== WEBSITE FILES BACKUP =====
+tar -czf $FILES_BACKUP_DIR/gnuboard_files_${DATE}.tar.gz $WEB_ROOT
+
+# ===== DELETE OLD BACKUPS (7 DAYS) =====
+find $DB_BACKUP_DIR -type f -mtime +7 -delete
+find $FILES_BACKUP_DIR -type f -mtime +7 -delete
+```
+
+/home/scripts/backup_gnuboard.sh
+
+chmod +x /home/scripts/backup_gnuboard.sh
+
+crontab -e
+
+# Restore examples
+```
+# Restore database
+gunzip < gnuboard_2026-05-16_01-00-00.sql.gz | mysql gnuboard
+# Restore database
+tar -xzf gnuboard_files_2026-05-16_01-00-00.tar.gz -C /
+```
