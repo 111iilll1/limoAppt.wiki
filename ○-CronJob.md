@@ -178,13 +178,11 @@ tar -czf $FILES_BACKUP_DIR/gnuboard_files_${DATE}.tar.gz $WEB_ROOT
 find $DB_BACKUP_DIR -type f -mtime +7 -delete
 find $FILES_BACKUP_DIR -type f -mtime +7 -delete
 ```
-
+```
 /home/scripts/backup_gnuboard.sh
-
 chmod +x /home/scripts/backup_gnuboard.sh
-
 crontab -e
-
+```
 # Restore examples
 ```
 # Restore database
