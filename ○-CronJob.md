@@ -38,6 +38,13 @@ find $BACKUP_DIR -type f -mtime +7 -name "*.gz" -delete
 find $DB_BACKUP_DIR -type f -mtime +7 -delete
 find $FILES_BACKUP_DIR -type f -mtime +7 -delete
 ```
+# Verify cronjob
+```
+luel@luel-Think:~$ ls -l /home/scripts/backup_gnuboard.sh
+-rwxr-xr-x 1 root root 960 May 16 18:01 /home/scripts/backup_gnuboard.sh
+luel@luel-Think:~$ crontab -l
+
+```
 https://chatgpt.com/s/t_6a09158d583c8191bef7258b7afd6e16
 # Example full backup script:
 ```
