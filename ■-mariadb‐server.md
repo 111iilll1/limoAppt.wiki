@@ -155,4 +155,7 @@ SET GLOBAL validate_password.length=4;
 CREATE USER 'admin'@'localhost' IDENTIFIED BY 'asdf';
 GRANT ALL PRIVILEGES ON kiss3.* TO 'admin'@'localhost';
 FLUSH PRIVILEGES;
+
+sudo chown -R luel:luel /var/www/kissold
+ls -la /var/www/kissold/.git
 ```
