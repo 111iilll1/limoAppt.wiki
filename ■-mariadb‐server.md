@@ -147,3 +147,12 @@ SHOW VARIABLES LIKE 'validate_password%';
 SET GLOBAL validate_password.policy=LOW;
 SET GLOBAL validate_password.length=4;
 ```
+# Add a user
+```
+SET GLOBAL validate_password.policy=LOW;
+SET GLOBAL validate_password.length=4;
+
+CREATE USER 'admin'@'localhost' IDENTIFIED BY 'asdf';
+GRANT ALL PRIVILEGES ON kiss3.* TO 'admin'@'localhost';
+FLUSH PRIVILEGES;
+```
