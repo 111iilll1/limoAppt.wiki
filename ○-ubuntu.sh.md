@@ -1,6 +1,6 @@
 # How to setup time
-Configure the hardware clock (RTC) to use local time instead of UTC.
-To set the RTC (hardware clock) to UTC on Ubuntu:
+* Configure the hardware clock (RTC) to use local time instead of UTC.
+* To set the RTC (hardware clock) to UTC on Ubuntu:
 ```
 sudo timedatectl set-local-rtc 0 --adjust-system-clock
 ```
