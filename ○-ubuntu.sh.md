@@ -4,6 +4,7 @@
 # To set the RTC (hardware clock) to UTC on Ubuntu:
 sudo timedatectl set-local-rtc 0 --adjust-system-clock
 ```
+#ubuntu.sh
 ``` 
 sudo apt install curl lsb-release -y
 curl -O https://raw.githubusercontent.com/111iilll1/limoAppt/refs/heads/main/ubuntu.sh
