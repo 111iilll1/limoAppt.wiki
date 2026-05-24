@@ -1,4 +1,4 @@
-# How to setup time
+# How to setup Bios time
 * Configure the hardware clock (RTC) to use local time instead of UTC.
 * To set the RTC (hardware clock) to UTC on Ubuntu:
 ```
