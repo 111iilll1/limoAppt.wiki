@@ -2,7 +2,11 @@
 * Configure the hardware clock (RTC) to use local time instead of UTC.
 * To set the RTC (hardware clock) to UTC on Ubuntu:
 ```
-sudo timedatectl set-local-rtc 0 --adjust-system-clock
+  900  sudo timedatectl set-timezone America/Los_Angeles
+  901  timedatectl
+  902  .Time zone: America/Los_Angeles (PDT, -0700)
+  903  date
+  904  sudo timedatectl set-local-rtc 1 --adjust-system-clock
 ```
 # Ubuntu.sh
 ``` 
