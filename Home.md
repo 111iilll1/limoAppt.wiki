@@ -7,12 +7,11 @@ https://svrforum.com
 https://ubuntu.jeasu.kim/24.04/
 
 ```
- 1035  sudo chmod -R 644 /var/www/kissold/distribute/images/
- 1036  sudo chmod -R 755 /var/www/kissold/distribute/images/  # directories need execute bit
- 1037  sudo chown -R www-data:www-data /var/www/kissold/distribute/images/
- 1037  sudo chown -R luel:luel /var/www/kissold/distribute/images/
+sudo chown -R luel:www-data /var/www/kakaob/blog
+sudo chmod -R 2775 /var/www/kakaob/blog
+sudo find /var/www/kakaob/blog -type f -exec chmod 664 {} \;
 
- 1046  ls -la /var/www/kissold/distribute
+ls -ld /var/www/kakaob/blog
 
- 1055  sudo cp -rv /srv/samba/share/la/* /var/www/kissold/distribute/images/
+sudo cp -rv /srv/samba/share/la/* /var/www/kakaob/distribute/images/
 ```
