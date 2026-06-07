@@ -18,3 +18,7 @@ ls -ld /var/www/kakaob/blog
 
 sudo cp -rv /srv/samba/share/la/* /var/www/kakaob/distribute/images/
 ```
+
+- [x] zzz bbb zz
+- [] ww ffff ccc
+- [] xxxx rrrr qqqq
