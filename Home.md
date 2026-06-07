@@ -6,6 +6,9 @@ https://svrforum.com
 * Ubuntu와의 동고동락<br>
 https://ubuntu.jeasu.kim/24.04/
 
+> # Folder permission
+> Here we go
+
 ```
 sudo chown -R luel:www-data /var/www/kakaob/blog
 sudo chmod -R 2775 /var/www/kakaob/blog
