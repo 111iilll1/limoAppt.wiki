@@ -23,7 +23,7 @@ sudo cp -rv /srv/samba/share/la/* /var/www/kakaob/distribute/images/
 - [ ] ww ffff ccc
 - [ ] xxxx rrrr qqqq
 
-``mermaid
+```mermaid
 graph TD;
 /json/ --> aaa;
 aaa --> bbb;
