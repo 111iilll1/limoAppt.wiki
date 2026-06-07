@@ -20,5 +20,5 @@ sudo cp -rv /srv/samba/share/la/* /var/www/kakaob/distribute/images/
 ```
 
 - [x] zzz bbb zz
-- [] ww ffff ccc
-- [] xxxx rrrr qqqq
+- [ ] ww ffff ccc
+- [ ] xxxx rrrr qqqq
