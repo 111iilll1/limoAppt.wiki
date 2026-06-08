@@ -12,6 +12,10 @@ https://ubuntu.jeasu.kim/24.04/
 ```
 sudo chown -R luel:www-data /var/www/kakaob/blog
 sudo chmod -R 2775 /var/www/kakaob/blog
+sudo chown -R luel:www-data /var/www/kakaob/distribute /var/www/kakaob/data /var/www/kakaob/nurses
+sudo chmod -R 2775 /var/www/kakaob/distribute /var/www/kakaob/data /var/www/kakaob/nurses
+
+
 sudo find /var/www/kakaob/blog -type f -exec chmod 664 {} \;
 
 ls -ld /var/www/kakaob/blog
