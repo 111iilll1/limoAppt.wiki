@@ -30,6 +30,7 @@
 ```
 # Ubuntu.sh
 ``` 
+sudo apt update
 sudo apt install curl lsb-release -y
 curl -O https://raw.githubusercontent.com/111iilll1/limoAppt/refs/heads/main/ubuntu.sh
 chmod +x ubuntu.sh
